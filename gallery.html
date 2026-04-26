@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Bloom Valley Nursery | Gallery</title>
+    <style>
+      body {
+        font-family: 'Calibri', 'Arial', sans-serif;
+        color: #002023;
+        margin: 0;
+      }
+      header {
+        background-color: #f4fbf4;
+        padding: 20px;
+        text-align: center;
+        border-bottom: 2px solid #2e7d32;
+      }
+      nav {
+        background: #002023;
+        padding: 10px;
+        text-align: center;
+      }
+      nav a {
+        color: white;
+        text-decoration: none;
+        margin: 0 15px;
+        font-weight: bold;
+      }
+      .gallery {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 20px;
+        padding: 40px;
+      }
+      .item {
+        border: 1px solid #ddd;
+        padding: 10px;
+        text-align: center;
+        background: #e8f5e9;
+      }
+      .placeholder {
+        height: 150px;
+        background: #ccc;
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      /* Styling for buttons to match brand identity */
+      .btn {
+        background-color: #2e7d32;
+        color: white;
+        border: none;
+        padding: 8px 15px;
+        cursor: pointer;
+        font-weight: bold;
+        border-radius: 4px;
+        margin: 5px;
+      }
+      .btn:hover {
+        background-color: #388e3c;
+      }
+      .cart-controls {
+        text-align: center;
+        padding: 20px;
+        background-color: #f4fbf4;
+      }
+      footer {
+        background: #002023;
+        color: white;
+        text-align: center;
+        padding: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <header><h1>Our Gallery</h1></header>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="about.html">About Us</a>
+      <a href="custom.html">Plant Care</a>
+    </nav>
+
+    <div class="gallery">
+      <div class="item">
+        <div class="placeholder">Succulent Image</div>
+        <p>Interior Decor</p>
+        <button type="button" class="btn add-to-cart-btn">Add to Cart</button>
+      </div>
+      <div class="item">
+        <div class="placeholder">Tree Image</div>
+        <p>Outdoor Saplings</p>
+        <button type="button" class="btn add-to-cart-btn">Add to Cart</button>
+      </div>
+      <div class="item">
+        <div class="placeholder">Flower Image</div>
+        <p>Seasonal Blooms</p>
+        <button type="button" class="btn add-to-cart-btn">Add to Cart</button>
+      </div>
+      <div class="item">
+        <div class="placeholder">Tool Image</div>
+        <p>Gardening Gear</p>
+        <button type="button" class="btn add-to-cart-btn">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="cart-controls">
+      <button type="button" id="clear-cart-btn" class="btn">Clear Cart</button>
+      <button type="button" id="process-order-btn" class="btn">
+        Process Order
+      </button>
+    </div>
+    <div style="text-align: center; padding-bottom: 20px">
+      <button type="button" id="view-cart-btn" class="btn">View Cart</button>
+    </div>
+
+    <div
+      id="cart-modal"
+      style="
+        display: none;
+        position: fixed;
+        z-index: 1;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.5);
+      "
+    >
+      <div
+        style="
+          background-color: white;
+          margin: 15% auto;
+          padding: 20px;
+          border: 1px solid #888;
+          width: 50%;
+          border-radius: 8px;
+        "
+      >
+        <h2>Your Shopping Cart</h2>
+        <div id="cart-items-list"></div>
+        <button type="button" id="close-modal" class="btn">Close</button>
+      </div>
+    </div>
+
+    <footer>
+      <p>&copy; 2026 Bloom Valley Nursery</p>
+      <button type="button" id="subscribe-btn" class="btn">Subscribe</button>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Bloom Valley Nursery | About Us</title>
+    <style>
+      body {
+        font-family: 'Calibri', 'Arial', sans-serif;
+        color: #002023;
+        margin: 0;
+      }
+      header {
+        background-color: #f4fbf4;
+        padding: 20px;
+        text-align: center;
+        border-bottom: 2px solid #2e7d32;
+      }
+      nav {
+        background: #002023;
+        padding: 10px;
+        text-align: center;
+      }
+      nav a {
+        color: white;
+        text-decoration: none;
+        margin: 0 15px;
+        font-weight: bold;
+      }
+      .content {
+        padding: 40px;
+        max-width: 800px;
+        margin: auto;
+      }
+
+      /* Form Styling */
+      .contact-form-container {
+        margin-top: 20px;
+        background: #e8f5e9;
+        padding: 20px;
+        border-radius: 8px;
+      }
+      .contact-form-container input,
+      .contact-form-container textarea {
+        width: 100%;
+        padding: 10px;
+        margin: 10px 0;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        box-sizing: border-box;
+      }
+
+      /* Button Styling */
+      .btn {
+        background-color: #2e7d32;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        cursor: pointer;
+        font-weight: bold;
+        border-radius: 4px;
+      }
+      .btn:hover {
+        background-color: #388e3c;
+      }
+
+      footer {
+        background: #002023;
+        color: white;
+        text-align: center;
+        padding: 20px;
+        margin-top: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <header><h1>About Our Nursery</h1></header>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="about.html">About Us</a>
+      <a href="custom.html">Plant Care</a>
+    </nav>
+    <main class="content">
+      <h2>Our History</h2>
+      <p>
+        Serving the community for over 20 years, we are dedicated to sustainable
+        growth.
+      </p>
+
+      <h2>Contact Us</h2>
+      <p>Email: contact@bloomvalley.com</p>
+      <p>Phone: (555) 123-4567</p>
+      <p>Address: 123 Garden Lane, Green Valley</p>
+
+      <div class="contact-form-container">
+        <h3>Send us a Message</h3>
+        <form id="contact-form">
+          <input type="text" id="name" placeholder="Your Name" required />
+
+          <input type="email" id="email" placeholder="Your Email" required />
+
+          <textarea
+            id="message"
+            placeholder="Custom Order Information or Feedback"
+            rows="4"
+            required
+          ></textarea>
+
+          <button type="submit" class="btn">Submit Request</button>
+        </form>
+      </div>
+    </main>
+
+    <div style="text-align: center; padding-bottom: 20px">
+      <button type="button" id="view-cart-btn" class="btn">View Cart</button>
+    </div>
+
+    <div
+      id="cart-modal"
+      style="
+        display: none;
+        position: fixed;
+        z-index: 1000;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.6);
+      "
+    ></div>
+
+    <script>
+      const contactForm = document.getElementById('contact-form');
+
+      contactForm.addEventListener('submit', function (e) {
+        e.preventDefault(); // Prevents the page from refreshing
+
+        // Capture the data from the inputs
+        const customerData = {
+          name: document.getElementById('name').value,
+          email: document.getElementById('email').value,
+          message: document.getElementById('message').value,
+          timestamp: new Date().toLocaleString(),
+        };
+
+        // Store in localStorage as a JSON string
+        localStorage.setItem('customerFeedback', JSON.stringify(customerData));
+
+        alert('Information stored in localStorage!');
+        contactForm.reset(); // Clears the form
+      });
+    </script>
+  </body>
+</html>

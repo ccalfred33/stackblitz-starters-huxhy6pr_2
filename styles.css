@@ -1,0 +1,86 @@
+/* General Styles */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.6;
+  margin: 0;
+  color: #2d3e2d; /* Dark forest green for readability */
+  background-color: #f4f7f4; /* Soft off-white green */
+}
+
+header {
+  background-color: #4a6741; /* Deep leaf green */
+  color: white;
+  padding: 2rem;
+  text-align: center;
+}
+
+/* Consistent Navigation */
+nav {
+  background-color: #384e31;
+  padding: 0.5rem;
+  text-align: center;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin: 0 15px;
+  font-weight: bold;
+}
+
+nav a:hover {
+  text-decoration: underline;
+  color: #a8dadc;
+}
+
+/* Homepage Hero Section */
+.hero {
+  background-color: #8db580; /* Lighter sage green */
+  padding: 40px;
+  text-align: center;
+  border-bottom: 5px solid #4a6741;
+}
+
+/* Gallery - CSS Grid Layout */
+.gallery-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+  padding: 20px;
+}
+
+.gallery-item {
+  background-color: white;
+  border: 1px solid #ddd;
+  padding: 10px;
+  text-align: center;
+  border-radius: 8px;
+}
+
+.image-placeholder {
+  background-color: #e0e0e0;
+  height: 150px;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Custom Page - Plant Care Tip Boxes */
+.tip-box {
+  border-left: 5px solid #4a6741; /* Left-border accent */
+  background-color: white;
+  margin: 20px auto;
+  padding: 15px;
+  max-width: 800px;
+  box-shadow: 2px 2px 5px rgba(0,0,0,0.1);
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 20px;
+  background-color: #4a6741;
+  color: white;
+  margin-top: 40px;
+}
