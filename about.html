@@ -129,26 +129,12 @@
       "
     ></div>
 
-    <script>
-      const contactForm = document.getElementById('contact-form');
+    <footer>
+      <p>&copy; 2026 Bloom Valley Nursery</p>
+      <input type="email" id="subscriber-email" placeholder="Enter your email" style="padding: 10px; border-radius: 4px; border: 1px solid #ccc;">
+      <button type="button" id="subscribe-btn" class="btn">Subscribe</button>
+    </footer>
 
-      contactForm.addEventListener('submit', function (e) {
-        e.preventDefault(); // Prevents the page from refreshing
-
-        // Capture the data from the inputs
-        const customerData = {
-          name: document.getElementById('name').value,
-          email: document.getElementById('email').value,
-          message: document.getElementById('message').value,
-          timestamp: new Date().toLocaleString(),
-        };
-
-        // Store in localStorage as a JSON string
-        localStorage.setItem('customerFeedback', JSON.stringify(customerData));
-
-        alert('Information stored in localStorage!');
-        contactForm.reset(); // Clears the form
-      });
-    </script>
+    <script src="script.js"></script>
   </body>
 </html>
