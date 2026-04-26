@@ -83,9 +83,44 @@ if (contactForm) {
   });
 }
   
-    // --- 3. Footer/Subscribe Logic ---
-    const subscribeBtn = document.getElementById('subscribe-btn');
-    if (subscribeBtn) {
-      subscribeBtn.addEventListener('click', () => {
-        alert('Thank you for subscribing.');
-      });
+// --- 3. Footer/Subscribe Logic ---
+const subscribeBtn = document.getElementById('subscribe-btn');
+const emailInput = document.getElementById('subscriber-email');
+
+if (subscribeBtn && emailInput) {
+  subscribeBtn.addEventListener('click', () => {
+    const emailValue = emailInput.value;
+
+    // Check if the user actually typed something
+    if (emailValue === "") {
+      alert('Please enter a valid email address.');
+    } else {
+      alert('Thank you for subscribing with: ' + emailValue);
+      
+      // Clear the box after subscribing
+      emailInput.value = '';
+    }
+
+    const contactForm = document.getElementById('contact-form');
+
+    contactForm.addEventListener('submit', function (e) {
+      e.preventDefault(); // Prevents the page from refreshing
+
+      // Capture the data from the inputs
+      const customerData = {
+        name: document.getElementById('name').value,
+        email: document.getElementById('email').value,
+        message: document.getElementById('message').value,
+        timestamp: new Date().toLocaleString(),
+      };
+
+      // Store in localStorage as a JSON string
+      localStorage.setItem('customerFeedback', JSON.stringify(customerData));
+
+      alert('Information stored in localStorage!');
+      contactForm.reset(); // Clears the form
+    });
+
+  });
+}
+}); // End of DOMContentLoaded
